@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDV Fácil - Frente de Caixa</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div>
+
+            <h1>PDV Fácil</h1>
+
+            <p>Sistema de frente de caixa</p>
+
+        </div>
+
+        <span class="status">● Funcionamento local</span>
+
+    </header>
+
+    <main class="conteudo">
+
+        <section class="painel">
+
+            <h2>Adicionar produto</h2>
+
+            <form id="formulario-produto">
+
+                <label for="nome-produto">Nome do produto</label>
+
+                <input id="nome-produto" type="text"
+
+                       maxlength="100" required
+
+                       placeholder="Ex.: Arroz">
+
+                <div class="campos">
+
+                    <div>
+
+                        <label for="preco-produto">Preço (R$)</label>
+
+                        <input id="preco-produto" type="number"
+
+                               min="0.01" max="1000000"
+
+                               step="0.01" required
+
+                               placeholder="10,00">
+
+                    </div>
+
+                    <div>
+
+                        <label for="quantidade-produto">Quantidade</label>
+
+                        <input id="quantidade-produto" type="number"
+
+                               min="1" max="9999" step="1"
+
+                               value="1" required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit">+ Adicionar ao carrinho</button>
+
+            </form>
+
+        </section>
+
+        <section class="painel">
+
+            <h2>Carrinho de compras</h2>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Produto</th>
+
+                            <th>Qtd.</th>
+
+                            <th>Unitário</th>
+
+                            <th>Total</th>
+
+                            <th>Ação</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="lista-produtos"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="carrinho-vazio">Nenhum produto adicionado.</p>
+
+            <div class="resumo">
+
+                <span>Total da compra</span>
+
+                <strong id="total-compra">R$ 0,00</strong>
+
+            </div>
+
+        </section>
+
+        <section class="painel">
+
+            <h2>Pagamento</h2>
+
+            <label for="valor-pago">Valor recebido (R$)</label>
+
+            <input id="valor-pago" type="number"
+
+                   min="0" max="100000000"
+
+                   step="0.01" placeholder="0,00">
+
+            <div class="resumo">
+
+                <span>Troco</span>
+
+                <strong id="valor-troco">R$ 0,00</strong>
+
+            </div>
+
+            <p id="mensagem" role="status" aria-live="polite"></p>
+
+            <div class="botoes">
+
+                <button id="finalizar-venda" type="button">
+
+                    Finalizar e imprimir
+
+                </button>
+
+                <button id="limpar-carrinho" class="secundario"
+
+                        type="button">
+
+                    Cancelar compra
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="recibo" class="recibo" hidden>
+
+            <h2>COMPROVANTE DE VENDA</h2>
+
+            <p>Documento não fiscal</p>
+
+            <p id="data-recibo"></p>
+
+            <hr>
+
+            <div id="itens-recibo"></div>
+
+            <hr>
+
+            <p id="total-recibo"></p>
+
+            <p id="pago-recibo"></p>
+
+            <p id="troco-recibo"></p>
+
+            <p>Obrigado pela preferência!</p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
